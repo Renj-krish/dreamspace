@@ -88,39 +88,10 @@
   <!-- ============================================================ -->
   <section class="hero-section" id="hero">
     <div class="hero-bg-wrapper" id="heroBgWrapper">
-      <div class="hero-slide-bg active" style="background-image: url('assets/new/cook islands.avif');" data-index="0" aria-label="Cook Islands"></div>
-      <div class="hero-slide-bg" style="background-image: url('assets/new/maldives attols.jpg');" data-index="1" aria-label="Maldives Atolls"></div>
-      <div class="hero-slide-bg" style="background-image: url('assets/new/swiss alps.webp');" data-index="2" aria-label="Swiss Alps"></div>
+      <div class="hero-slide-bg active" style="background-image: url('hero image/cordelia cruise.jpg');" data-index="0" aria-label="Cordelia Cruise"></div>
+      <div class="hero-slide-bg" style="background-image: url('hero image/thailand.jpg');" data-index="1" aria-label="Thailand"></div>
+      <div class="hero-slide-bg" style="background-image: url('hero image/vietnam.jpg');" data-index="2" aria-label="Vietnam"></div>
       <div class="hero-overlay"></div>
-    </div>
-
-    <div class="hero-content-container">
-      <div class="hero-text-block" id="heroTextBlock">
-        <span class="hero-eyebrow" id="heroEyebrow">EXPLORE &bull; DREAM &bull; TRAVEL</span>
-        <h1 class="hero-title" id="heroTitle">Cook Islands</h1>
-        <p class="hero-description" id="heroDesc">
-          360&deg; Virtual Tour. An unspoiled paradise, complete with<br>
-          white sand beaches, blue lagoons, and lush green mountains.
-        </p>
-        <div class="hero-cta-wrapper">
-          <a href="#packages" class="btn btn-pill-white" id="heroCtaBtn">
-            <span id="heroCtaText">Explore Our Little Paradise</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Hero Footer Controls (Watch Video) -->
-      <div class="hero-controls-row">
-        <!-- Watch Video Trigger -->
-        <button class="watch-video-btn" id="watchVideoBtn" aria-label="Watch destination video">
-          <span class="play-icon-circle">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-          </span>
-          <span class="watch-video-text">Watch Video</span>
-        </button>
-      </div>
     </div>
   </section>
 
@@ -761,9 +732,9 @@
           <h4 class="footer-col-title">Support</h4>
           <ul class="footer-links-list">
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#terms" id="footerTermsLink">Terms &amp; Conditions</a></li>
-            <li><a href="#privacy" id="footerPrivacyLink">Privacy Policy</a></li>
-            <li><a href="#terms" id="footerCancellationLink">Cancellation Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html#cancellation">Cancellation Policy</a></li>
           </ul>
         </div>
 
@@ -823,20 +794,6 @@
   <!-- MODALS & TOAST NOTIFICATIONS                                 -->
   <!-- ============================================================ -->
 
-  <!-- Video Modal -->
-  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Destination Video Modal">
-    <div class="modal-card video-modal-card">
-      <button class="modal-close-btn" id="videoModalClose" aria-label="Close video modal">&times;</button>
-      <div class="modal-video-container">
-        <iframe id="videoIframe" width="100%" height="100%" src="" title="Cook Islands 360 Tour" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="modal-footer-caption">
-        <h4>Cook Islands &bull; 360&deg; Experience</h4>
-        <p>Immerse yourself in Rarotonga & Aitutaki's tranquil blue lagoons.</p>
-      </div>
-    </div>
-  </div>
-
   <!-- Enquiry / Package Details Modal -->
   <div class="modal-backdrop" id="enquiryModal" role="dialog" aria-modal="true" aria-label="Plan Your Trip Modal">
     <div class="modal-card enquiry-modal-card">
@@ -895,96 +852,6 @@
           <span>Submit Enquiry</span>
         </button>
       </form>
-    </div>
-  </div>
-
-  <!-- Terms & Conditions / Privacy Policy Modal -->
-  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-label="Terms and Privacy Policy">
-    <div class="modal-card legal-modal-card">
-      <button class="modal-close-btn" id="legalModalClose" aria-label="Close dialog">&times;</button>
-      
-      <div class="legal-modal-header">
-        <div class="legal-modal-brand">
-          <img src="dreamescape logo.jpg" alt="Dreamescape Logo" class="legal-logo-img">
-          <div>
-            <h3 class="legal-brand-title">Dreamescape</h3>
-            <span class="legal-brand-sub">DREAMESCAPE HOLIDAYS LLP</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="legal-tabs-bar">
-        <button class="legal-tab-btn active" id="tabBtnTerms" data-tab="terms">Terms &amp; Conditions</button>
-        <button class="legal-tab-btn" id="tabBtnPrivacy" data-tab="privacy">Privacy Policy</button>
-      </div>
-
-      <div class="legal-modal-body">
-        <!-- Terms & Conditions Tab Content -->
-        <div class="legal-tab-panel active" id="panelTerms">
-          <h4>Terms &amp; Conditions</h4>
-          <p class="legal-meta">Last Updated: November 2026</p>
-          <p>Welcome to <strong>Dreamescape</strong> (operated by <strong>DREAMESCAPE HOLIDAYS LLP</strong>, GSTIN: <strong>32AAYFD2792C1ZB</strong>). By accessing our website or booking travel services with us, you agree to comply with and be bound by the following terms and conditions.</p>
-
-          <h5>1. Services &amp; Quotations</h5>
-          <p>Dreamescape offers bespoke travel planning, curated holiday packages, flight and luxury resort bookings, and specialized experiential itineraries. All quotes are subject to seasonal availability, currency exchange rates, and final confirmation by partner suppliers until a formal booking is executed.</p>
-
-          <h5>2. Booking Confirmation &amp; Payments</h5>
-          <p>A booking is considered confirmed only upon receipt of the stipulated advance payment and written confirmation voucher issued by Dreamescape. The balance must be cleared prior to departure as detailed in your itinerary confirmation.</p>
-
-          <h5>3. Cancellations &amp; Refund Policy</h5>
-          <p>Cancellation requests must be submitted in writing. Cancellation fees are subject to hotel, airline, and local operator policies. Any eligible refunds will be processed back to the original payment method within 10&ndash;14 business days.</p>
-
-          <h5>4. Travel Documents, Visas &amp; Health</h5>
-          <p>Travellers are solely responsible for possessing valid passports (minimum 6 months validity from date of travel), appropriate entry visas, transit permits, and requisite health/vaccination certifications for their destinations.</p>
-
-          <h5>5. Limitation of Liability</h5>
-          <p>Dreamescape acts as an agent and facilitator for airlines, hotels, transport providers, and tour operators. While we partner only with trusted and reputed vendors, Dreamescape is not liable for delays, cancellations, baggage loss, injuries, or unforeseen circumstances (force majeure) beyond our direct operational control.</p>
-
-          <h5>6. Governing Law &amp; Jurisdiction</h5>
-          <p>These terms are governed by the laws of India. Any disputes arising shall be subject to the exclusive jurisdiction of the competent courts in Malappuram, Kerala, India.</p>
-
-          <h5>7. Contact Information</h5>
-          <p>For any queries regarding these Terms &amp; Conditions, please contact:
-            <br><strong>DREAMESCAPE HOLIDAYS LLP</strong>
-            <br>1st Floor, 14/13E, Ayyaya Road Jn., Vayilathur, Ponmundam, Malappuram, Kerala &ndash; 676106
-            <br>Phone: +91 96054 41885
-          </p>
-        </div>
-
-        <!-- Privacy Policy Tab Content -->
-        <div class="legal-tab-panel" id="panelPrivacy">
-          <h4>Privacy Policy</h4>
-          <p class="legal-meta">Last Updated: November 2026</p>
-          <p>At <strong>Dreamescape</strong>, we respect your privacy and are committed to protecting all personal information shared with us through our website and booking platforms.</p>
-
-          <h5>1. Information We Collect</h5>
-          <p>We may collect personal details including your name, email address, phone number, residential address, travel preferences, passport details, and payment information when you enquire or confirm reservations with us.</p>
-
-          <h5>2. How We Use Your Information</h5>
-          <p>Your information is used strictly to:
-            <br>&bull; Process hotel reservations, airline tickets, and itinerary bookings.
-            <br>&bull; Provide tailored holiday recommendations, trip updates, and customer support.
-            <br>&bull; Comply with regulatory requirements and GST invoicing (GSTIN: 32AAYFD2792C1ZB).
-          </p>
-
-          <h5>3. Data Protection &amp; Confidentiality</h5>
-          <p>We do not sell, rent, or trade your personal data to any third party for commercial marketing. Information is shared only with certified travel suppliers directly involved in executing your itinerary. We implement strict digital and administrative safeguards to ensure data security.</p>
-
-          <h5>4. Cookies &amp; Website Analytics</h5>
-          <p>Our website uses basic analytical cookies to optimize performance and deliver an improved user experience. You can choose to disable cookies in your web browser without hindering normal site navigation.</p>
-
-          <h5>5. Contact Us</h5>
-          <p>For any questions regarding our Privacy Policy or to request modification of your personal records, please contact:
-            <br><strong>DREAMESCAPE HOLIDAYS LLP</strong>
-            <br>1st Floor, 14/13E, Ayyaya Road Jn., Vayilathur, Ponmundam, Malappuram, Kerala &ndash; 676106
-            <br>Phone: +91 96054 41885
-          </p>
-        </div>
-      </div>
-
-      <div class="legal-modal-footer">
-        <button class="btn btn-pill-dark legal-close-btn" id="legalModalCloseBtn">Close</button>
-      </div>
     </div>
   </div>
 

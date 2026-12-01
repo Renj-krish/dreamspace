@@ -47,79 +47,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================
   // 3. AUTOMATIC HERO SLIDER TRANSITIONS
   // ==========================================================
-  const heroSlides = [
-    {
-      title: "Cook Islands",
-      eyebrow: "EXPLORE • DREAM • TRAVEL",
-      desc: "360° Virtual Tour. An unspoiled paradise, complete with<br>white sand beaches, blue lagoons, and lush green mountains.",
-      cta: "Explore Our Little Paradise"
-    },
-    {
-      title: "Maldives Atolls",
-      eyebrow: "TRANQUILITY • LUXURY • ESCAPE",
-      desc: "Bespoke overwater villa retreats, pristine coral reefs,<br>and tranquil sunsets over the Indian Ocean.",
-      cta: "Explore Our Luxury Villas"
-    },
-    {
-      title: "Swiss Alps",
-      eyebrow: "ADVENTURE • NATURE • SERENITY",
-      desc: "Majestic alpine summits, panoramic train expeditions,<br>and world-renowned luxury mountain wellness sanctuaries.",
-      cta: "Explore The Alpine Wonder"
-    }
-  ];
-
-  const heroTextBlock = document.getElementById('heroTextBlock');
-  const heroTitle = document.getElementById('heroTitle');
-  const heroEyebrow = document.getElementById('heroEyebrow');
-  const heroDesc = document.getElementById('heroDesc');
-  const heroCtaText = document.getElementById('heroCtaText');
   const heroSlideBgs = document.querySelectorAll('.hero-slide-bg');
 
-  let currentSlideIndex = 0;
-  const slideDuration = 5000; // Automatic shift every 5 seconds
+  if (heroSlideBgs.length > 1) {
+    let currentSlideIndex = 0;
+    const slideDuration = 5000; // Automatic shift every 5 seconds
 
-  function transitionToSlide(nextIndex) {
-    if (nextIndex === currentSlideIndex) return;
-
-    // Cross-fade background images
-    heroSlideBgs.forEach((bg, idx) => {
-      bg.classList.toggle('active', idx === nextIndex);
-    });
-
-    // Smoothly transition text content
-    if (heroTextBlock) {
-      heroTextBlock.classList.add('transitioning');
-
-      setTimeout(() => {
-        const slide = heroSlides[nextIndex];
-        if (heroTitle) heroTitle.textContent = slide.title;
-        if (heroEyebrow) heroEyebrow.textContent = slide.eyebrow;
-        if (heroDesc) heroDesc.innerHTML = slide.desc;
-        if (heroCtaText) heroCtaText.textContent = slide.cta;
-
-        heroTextBlock.classList.remove('transitioning');
-      }, 350);
+    function nextHeroSlide() {
+      const nextIndex = (currentSlideIndex + 1) % heroSlideBgs.length;
+      heroSlideBgs.forEach((bg, idx) => {
+        bg.classList.toggle('active', idx === nextIndex);
+      });
+      currentSlideIndex = nextIndex;
     }
 
-    currentSlideIndex = nextIndex;
-  }
-
-  function nextHeroSlide() {
-    const nextIndex = (currentSlideIndex + 1) % heroSlides.length;
-    transitionToSlide(nextIndex);
-  }
-
-  // Start automatic rotation
-  let heroAutoInterval = setInterval(nextHeroSlide, slideDuration);
-
-  // Pause briefly if user hovers to read
-  if (heroTextBlock) {
-    heroTextBlock.addEventListener('mouseenter', () => {
-      clearInterval(heroAutoInterval);
-    });
-    heroTextBlock.addEventListener('mouseleave', () => {
-      heroAutoInterval = setInterval(nextHeroSlide, slideDuration);
-    });
+    setInterval(nextHeroSlide, slideDuration);
   }
 
   // ==========================================================
@@ -209,37 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================
-  // 6. VIDEO MODAL (Watch Video)
-  // ==========================================================
-  const watchVideoBtn = document.getElementById('watchVideoBtn');
-  const videoModal = document.getElementById('videoModal');
-  const videoModalClose = document.getElementById('videoModalClose');
-  const videoIframe = document.getElementById('videoIframe');
-
-  // Embeddable high-definition travel reel of Cook Islands
-  const videoUrl = "https://www.youtube.com/embed/eN_n08j53mU?autoplay=1&rel=0";
-
-  if (watchVideoBtn && videoModal) {
-    watchVideoBtn.addEventListener('click', () => {
-      videoIframe.src = videoUrl;
-      videoModal.classList.add('active');
-    });
-
-    videoModalClose.addEventListener('click', () => {
-      videoModal.classList.remove('active');
-      videoIframe.src = '';
-    });
-
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) {
-        videoModal.classList.remove('active');
-        videoIframe.src = '';
-      }
-    });
-  }
-
-  // ==========================================================
-  // 7. ENQUIRY MODAL (Enquire Now / View Details)
+  // 6. ENQUIRY MODAL (Enquire Now / View Details)
   // ==========================================================
   const enquiryModal = document.getElementById('enquiryModal');
   const enquiryModalClose = document.getElementById('enquiryModalClose');
@@ -339,90 +251,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // ==========================================================
-  // 10. LEGAL MODAL (TERMS & PRIVACY POLICY)
-  // ==========================================================
-  const legalModal = document.getElementById('legalModal');
-  const legalModalClose = document.getElementById('legalModalClose');
-  const legalModalCloseBtn = document.getElementById('legalModalCloseBtn');
-  const footerTermsLink = document.getElementById('footerTermsLink');
-  const footerPrivacyLink = document.getElementById('footerPrivacyLink');
-  const footerCancellationLink = document.getElementById('footerCancellationLink');
-  const tabBtnTerms = document.getElementById('tabBtnTerms');
-  const tabBtnPrivacy = document.getElementById('tabBtnPrivacy');
-  const panelTerms = document.getElementById('panelTerms');
-  const panelPrivacy = document.getElementById('panelPrivacy');
-
-  function openLegalModal(tab) {
-    if (!legalModal) return;
-    if (tab === 'privacy') {
-      tabBtnPrivacy?.classList.add('active');
-      tabBtnTerms?.classList.remove('active');
-      panelPrivacy?.classList.add('active');
-      panelTerms?.classList.remove('active');
-    } else {
-      tabBtnTerms?.classList.add('active');
-      tabBtnPrivacy?.classList.remove('active');
-      panelTerms?.classList.add('active');
-      panelPrivacy?.classList.remove('active');
-    }
-    legalModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLegalModal() {
-    if (!legalModal) return;
-    legalModal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  if (footerTermsLink) {
-    footerTermsLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openLegalModal('terms');
-    });
-  }
-
-  if (footerPrivacyLink) {
-    footerPrivacyLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openLegalModal('privacy');
-    });
-  }
-
-  if (footerCancellationLink) {
-    footerCancellationLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openLegalModal('terms');
-    });
-  }
-
-  tabBtnTerms?.addEventListener('click', () => openLegalModal('terms'));
-  tabBtnPrivacy?.addEventListener('click', () => openLegalModal('privacy'));
-
-  if (legalModalClose) legalModalClose.addEventListener('click', closeLegalModal);
-  if (legalModalCloseBtn) legalModalCloseBtn.addEventListener('click', closeLegalModal);
-
-  if (legalModal) {
-    legalModal.addEventListener('click', (e) => {
-      if (e.target === legalModal) {
-        closeLegalModal();
-      }
-    });
-  }
-
   // Escape key closes modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (videoModal && videoModal.classList.contains('active')) {
-        videoModal.classList.remove('active');
-        videoIframe.src = '';
-      }
       if (enquiryModal && enquiryModal.classList.contains('active')) {
         enquiryModal.classList.remove('active');
-      }
-      if (legalModal && legalModal.classList.contains('active')) {
-        closeLegalModal();
       }
     }
   });
