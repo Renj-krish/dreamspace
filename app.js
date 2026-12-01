@@ -2,6 +2,16 @@
  * DREAMESCAPE - Interactive Application Logic
  */
 
+// Clean .html extension from browser address bar if present
+(function cleanUrlExtension() {
+  const { pathname, search, hash } = window.location;
+  if (pathname === '/index.html') {
+    window.history.replaceState(null, '', '/' + search + hash);
+  } else if (pathname.endsWith('.html')) {
+    window.history.replaceState(null, '', pathname.slice(0, -5) + search + hash);
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================
   // 1. STICKY HEADER ON SCROLL

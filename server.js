@@ -27,13 +27,35 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   // Parse URL safely
   let reqPath = decodeURIComponent(req.url.split('?')[0]);
+
+  // Redirect explicit .html URLs to clean extensionless URLs
+  if (reqPath === '/index.html') {
+    res.writeHead(301, { Location: '/' });
+    res.end();
+    return;
+  }
+  if (reqPath.endsWith('.html')) {
+    const cleanPath = reqPath.slice(0, -5) || '/';
+    res.writeHead(301, { Location: cleanPath });
+    res.end();
+    return;
+  }
+
   if (reqPath === '/' || reqPath === '') {
     reqPath = '/index.html';
   }
 
   // Prevent directory traversal
   const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
-  const filePath = path.join(PUBLIC_DIR, safePath);
+  let filePath = path.join(PUBLIC_DIR, safePath);
+
+  // Support extensionless routes (e.g. /terms -> terms.html, /privacy -> privacy.html)
+  if (!path.extname(filePath)) {
+    const htmlCandidate = `${filePath}.html`;
+    if (fs.existsSync(htmlCandidate) && fs.statSync(htmlCandidate).isFile()) {
+      filePath = htmlCandidate;
+    }
+  }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
